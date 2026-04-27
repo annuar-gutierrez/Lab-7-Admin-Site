@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Adding a New Quote</h1>
+
+    <form action="/newQuote" method="POST">
+
+        Quote: <textarea name="quote"></textarea><br>
+
+        Category: 
+        <select name="category">
+            <% for(let c of categories){ %>
+                <option value="<%= c.category %>">
+                    <%= c.category %>
+                </option>
+            <% } %>
+        </select>
+        <br>
+
+        Author: 
+        <select name="authorId">
+            <% authors.forEach(author => { %>
+                <option value="<%= author.authorId %>">
+                    <%= author.firstName %> <%= author.lastName %>
+                </option>
+            <% }) %>
+        </select>
+        <br>
+
+        <button> Add Quote! </button>
+
+    </form>
+
+
+</body>
+</html>
